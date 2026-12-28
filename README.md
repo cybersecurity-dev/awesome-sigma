@@ -5,6 +5,49 @@
         </a>
     </p>
 
+```mermaid
+flowchart TD
+    A["Security<br/>Telemetry"]
+
+    B["Windows<br/>Event Logs"]
+    C["Linux<br/>Audit Logs"]
+    D["Cloud<br/>Audit Logs"]
+
+    A --> B
+    A --> C
+    A --> D
+
+    E["Sigma<br/>YAML<br/>Rule"]
+
+    F["pySigma<br/>Processing<br/>Pipeline"]
+    G["SIEM Backend Conversion"]
+
+    E --> F --> G
+
+    G --> H["Splunk<br/>SPL"]
+    G --> I["Microsoft<br/>Sentinel<br/>KQL"]
+    G --> J["Elastic Query"]
+
+    B --> K["Security<br/>Analytics<br/>Platform"]
+    C --> K
+    D --> K
+
+    H --> K
+    I --> K
+    J --> K
+
+    K --> L["Detection<br/>Matches"]
+    L --> M["Alert<br/>Investigation"]
+
+    classDef input fill:#E3F2FD,color:#0D47A1,stroke:#1976D2,stroke-width:2px
+    classDef processing fill:#FFF3E0,color:#E65100,stroke:#FB8C00,stroke-width:2px
+    classDef output fill:#E8F5E9,color:#1B5E20,stroke:#43A047,stroke-width:2px
+
+    class A,B,C,D input
+    class E,F,G,H,I,J,K processing
+    class L,M output
+```
+
 # **`Awesome`** [SIGMA](https://github.com/SigmaHQ/sigma) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 </div>
 
